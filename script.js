@@ -6,10 +6,11 @@ let divListaJugadores = document.getElementById('lista-jugadores');
 function mostrarJugadoresEnPantalla (listaJugadores){
     let listaHtmlJugadores = ""
     listaJugadores.forEach((jugadores) => {
-        htmlResultado += `<li>${jugador.nombre} - ${jugador.edad} años</li>`;       
+        listaHtmlJugadores += `<li>${jugadores.nombre} - ${jugadores.edad} años</li>`;       
     });
-    divListaJugadores.innerHTML = htmlResultado
+    divListaJugadores.innerHTML = listaHtmlJugadores
 }
+
 
 //datos del servidor
 fetch('http://localhost:1234/jugadores')
@@ -27,7 +28,9 @@ inputBuscador.addEventListener('input', (event) => {
         jugador.nombre.toLowerCase().includes(textoFiltro)
     )
     mostrarJugadoresEnPantalla(jugadoresFiltrados);
+    
 });
+
 
 
 let nombre = document.getElementById('nombre')
