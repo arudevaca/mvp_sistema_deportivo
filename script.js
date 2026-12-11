@@ -6,7 +6,8 @@ let divListaJugadores = document.getElementById('lista-jugadores');
 function mostrarJugadoresEnPantalla (listaJugadores){
     let listaHtmlJugadores = ""
     listaJugadores.forEach((jugadores) => {
-        listaHtmlJugadores += `<li>${jugadores.nombre} - ${jugadores.edad} años</li>`;       
+        listaHtmlJugadores += `<li>${jugadores.nombre} - ${jugadores.edad} años
+        <button class="btn-borrar" data-id="${jugadores.id}">Borrar</button></li>`;       
     });
     divListaJugadores.innerHTML = listaHtmlJugadores
 }
@@ -52,6 +53,6 @@ fetch('http://localhost:1234/jugadores', {
     mostrarJugadoresEnPantalla(listaJugadoresGlobal)
     //3.limpiar input de formulario
     nombre.value="";
-    Number.edad.value="";
+    Number(edad.value)="";
 })
 })
