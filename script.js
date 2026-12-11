@@ -11,7 +11,6 @@ function mostrarJugadoresEnPantalla (listaJugadores){
     divListaJugadores.innerHTML = listaHtmlJugadores
 }
 
-
 //datos del servidor
 fetch('http://localhost:1234/jugadores')
     .then(response => response.json())
@@ -31,8 +30,6 @@ inputBuscador.addEventListener('input', (event) => {
     
 });
 
-
-
 let nombre = document.getElementById('nombre')
 let edad = document.getElementById('edad')
 let botonGuardar = document.getElementById('guardar-usuario')
@@ -42,7 +39,7 @@ botonGuardar.addEventListener('click', (event)=>{
     let nuevoJugador = {nombre:nombre.value , edad: edad.value};
 fetch('http://localhost:1234/jugadores', {
     method: 'POST',
-    header:{
+    headers:{
         'Content-type' : 'application/json'
     },
     body : JSON.stringify(nuevoJugador)
@@ -55,6 +52,6 @@ fetch('http://localhost:1234/jugadores', {
     mostrarJugadoresEnPantalla(listaJugadoresGlobal)
     //3.limpiar input de formulario
     nombre.value="";
-    edad.value="";
+    Number.edad.value="";
 })
 })
