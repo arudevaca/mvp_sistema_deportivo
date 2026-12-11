@@ -12,6 +12,11 @@ function mostrarJugadoresEnPantalla (listaJugadores){
     divListaJugadores.innerHTML = listaHtmlJugadores
 }
 
+divListaJugadores.addEventListener('click',
+    fetch('http://localhost:1234/jugadores', {
+        method: 'DELETE',
+}))
+
 //datos del servidor
 fetch('http://localhost:1234/jugadores')
     .then(response => response.json())
@@ -56,3 +61,4 @@ fetch('http://localhost:1234/jugadores', {
     Number(edad.value)="";
 })
 })
+
